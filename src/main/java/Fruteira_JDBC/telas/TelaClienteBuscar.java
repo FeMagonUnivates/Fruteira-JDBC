@@ -25,6 +25,15 @@ public class TelaClienteBuscar extends javax.swing.JFrame {
         
         DefaultTableModel modelo = (DefaultTableModel) tblBuscar.getModel();
     }
+    
+    private String formatarCpf(String cpf) {
+
+        if (cpf.length() == 11) {
+            return cpf.substring(0, 3) + "." + cpf.substring(3, 6) + "." + cpf.substring(6, 9) + "-" + cpf.substring(9, 11);
+        }
+
+        return cpf;
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -136,7 +145,7 @@ public class TelaClienteBuscar extends javax.swing.JFrame {
             modelo.addRow(new Object[]{
                 clientes.get(i).getId(),
                 clientes.get(i).getNome(),
-                clientes.get(i).getCpf()
+                formatarCpf(clientes.get(i).getCpf())
             });
         }
     }//GEN-LAST:event_btnBuscarActionPerformed

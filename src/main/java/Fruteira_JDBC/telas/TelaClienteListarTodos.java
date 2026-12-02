@@ -34,9 +34,18 @@ public class TelaClienteListarTodos extends javax.swing.JFrame {
             modelo.addRow(new Object[]{
                 clientes.get(i).getId(),
                 clientes.get(i).getNome(),
-                clientes.get(i).getCpf()
+                formatarCpf(clientes.get(i).getCpf())
             });
         }
+    }
+    
+    private String formatarCpf(String cpf) {
+
+        if (cpf.length() == 11) {
+            return cpf.substring(0, 3) + "." + cpf.substring(3, 6) + "." + cpf.substring(6, 9) + "-" + cpf.substring(9, 11);
+        }
+
+        return cpf;
     }
 
     /**

@@ -35,7 +35,7 @@ public class TelaClienteAtualizar extends javax.swing.JFrame {
             modelo.addRow(new Object[]{
                 clientes.get(i).getId(),
                 clientes.get(i).getNome(),
-                clientes.get(i).getCpf()
+                formatarCpf(clientes.get(i).getCpf())
             });
         }
     }
@@ -180,7 +180,8 @@ public class TelaClienteAtualizar extends javax.swing.JFrame {
         Cliente cliente = new Cliente();
         cliente.setId(id);
         cliente.setNome(novoNome);
-        cliente.setCpf(cpf);
+        cpf = formatarCpf(cpf);
+        cliente.setCpf(cpf);    
 
         ClienteDAO dao = new ClienteDAOJdbc();
         boolean sucesso = dao.atualizar(cliente);
