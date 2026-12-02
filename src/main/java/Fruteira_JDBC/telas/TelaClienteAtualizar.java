@@ -8,6 +8,7 @@ import Fruteira_JDBC.entidades.Cliente;
 import Fruteira_JDBC.cliente.ClienteDAO;
 import Fruteira_JDBC.cliente.ClienteDAOJdbc;
 import java.util.List;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -37,6 +38,15 @@ public class TelaClienteAtualizar extends javax.swing.JFrame {
                 clientes.get(i).getCpf()
             });
         }
+    }
+    
+    private String formatarCpf(String cpf) {
+        
+        if (cpf.length() == 11) {
+            return cpf.substring(0, 3) + "." + cpf.substring(3, 6) + "." + cpf.substring(6, 9) + "-" + cpf.substring(9, 11);
+        }
+
+        return cpf;
     }
 
     /**
@@ -160,12 +170,17 @@ public class TelaClienteAtualizar extends javax.swing.JFrame {
         int id = Integer.parseInt(tblAtualizar.getValueAt(linha, 0).toString());
 
         String novoNome = txtNome.getText();
-        String novoCpf = txtCpf.getText();
+        String cpf = txtCpf.getText().replaceAll("\\D", "");
+        
+        if (cpf. length() != 11) {
+            JOptionPane.showMessageDialog(this, "Digite um CPF com 11 números.");
+            return;
+        }
 
         Cliente cliente = new Cliente();
         cliente.setId(id);
         cliente.setNome(novoNome);
-        cliente.setCpf(novoCpf);
+        cliente.setCpf(cpf);
 
         ClienteDAO dao = new ClienteDAOJdbc();
         boolean sucesso = dao.atualizar(cliente);
@@ -182,7 +197,7 @@ public class TelaClienteAtualizar extends javax.swing.JFrame {
             modelo.addRow(new Object[]{
                 clientes.get(i).getId(),
                 clientes.get(i).getNome(),
-                clientes.get(i).getCpf()
+                formatarCpf(clientes.get(i).getCpf())
             });
         }
     }//GEN-LAST:event_btnAtualizarActionPerformed
